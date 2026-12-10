@@ -170,6 +170,74 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+    .social-float {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 18px;
+  border-radius: 60px;
+
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 8px 35px rgba(0,0,0,0.18);
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 21px;
+  text-decoration: none;
+  border-radius: 50%;
+
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.fb { background: #1877F2; }
+.insta {
+  background: linear-gradient(45deg,
+    #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+.wa { background: #25D366; }
+.yt { background: #FF0033; }
+
+.social-btn:hover {
+  transform: translateY(-8px) scale(1.12);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.social-btn:active {
+  transform: scale(0.92);
+}
+
+@media (max-width: 480px) {
+  .social-float {
+    bottom: 15px;
+    gap: 10px;
+    padding: 9px 13px;
+  }
+
+  .social-btn {
+    width: 43px;
+    height: 43px;
+    font-size: 19px;
+  }
+}
   </style>
 </head>
 
@@ -212,10 +280,8 @@
       </a>
     </section>
 
-    <section class="card">
-      <h2 class="card-title"><i class="fa-solid fa-share-nodes"></i> Connect With Us</h2>
+   
       <div class="social-grid" id="socialLinks"></div>
-      <p class="note" id="socialNote">Replace the sample social profile links in the SOCIAL_LINKS section near the bottom of this file with the college's official profile URLs.</p>
     </section>
 
     <section class="card">
@@ -341,5 +407,24 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     renderSocialLinks();
   </script>
+  <div class="social-float">
+  <a href="https://www.facebook.com/ilvacollegeofficial/" class="social-btn fb" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+  <a href="https://www.instagram.com/ilvacollegeindore/" class="social-btn insta" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  <a href="#" class="social-btn wa" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <a href="#" class="social-btn yt" aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </body>
 </html>
+
